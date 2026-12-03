@@ -15,6 +15,22 @@ public class GradeCalculator {
         return average >= 40.0;
     }
 
+    public static String getGrade(double average) {
+        if (average >= 90) {
+            return "A+";
+        } else if (average >= 80) {
+            return "A";
+        } else if (average >= 70) {
+            return "B";
+        } else if (average >= 60) {
+            return "C";
+        } else if (average >= 40) {
+            return "D";
+        } else {
+            return "FAIL";
+        }
+    }
+
     public static void main(String[] args) {
         int m1 = 75, m2 = 68, m3 = 82;
 
@@ -24,9 +40,15 @@ public class GradeCalculator {
         System.out.println("Total: " + total);
         System.out.println("Average: " + average);
         System.out.println("Result: " + (isPass(average) ? "PASS" : "FAIL"));
+        System.out.println("Grade: " + getGrade(average));
 
-        // Intentional bug for SonarQube demonstration:
-        int result = 10 / 0;
-        System.out.println("Result: " + result);
+        // Intentional reliability bug: possible null dereference
+        String studentName = null;
+
+        if (studentName.equals("Rohini")) {
+            System.out.println("Student found");
+        } else {
+            System.out.println("Student not found");
+        }
     }
 }
